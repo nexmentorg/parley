@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/core"]
+members = ["crates/cli","crates/core"]
 
 [workspace.package]
 version = "0.1.0-alpha-1"
@@ -17,6 +17,11 @@ edition = "2024"
 rust-version = "1.85"
 
 [workspace.dependencies]
+ serde = { version = "1", features = ["derive"] }
+ toml = "0.9"
+ parley-api-core = { path = "crates/core" }
+clap = { version = "4.6.10", features = ["derive"] }
+owo-colors ="4.4.2"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
