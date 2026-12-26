@@ -1,15 +1,7 @@
 pub enum ParleyError {
-    InitError(InitErr),
-}
-
-pub enum InitErr {
-    AlreadyInitialised,
+    InitError(String),
 }
 
 pub enum ParleySuccess {
-    InitSuccess(InitOk),
-}
-
-pub enum InitOk {
-    Initialised,
+    InitSuccess(String),
 }

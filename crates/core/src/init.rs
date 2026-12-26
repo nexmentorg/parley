@@ -9,18 +9,18 @@ pub fn init(force: bool) -> Result<ParleySuccess, ParleyError> {
         fs::exists("parley-client").expect("Unable to perform file system operations.");
     if exists && !force {
         Err(ParleyError::InitError(
-            crate::types::InitErr::AlreadyInitialised,
+            "Parley is already initialised.".into(),
         ))
     } else if exists && force {
         fs::remove_dir_all("parley-client").expect("Unable to perform file system operations.");
         fs::create_dir("parley-client").expect("Unable to perform file system operations");
         Ok(ParleySuccess::InitSuccess(
-            crate::types::InitOk::Initialised,
+            "Parley initialised successfully.".into(),
         ))
     } else {
         fs::create_dir("parley-client").expect("Unable to perform file system operations.");
         Ok(ParleySuccess::InitSuccess(
-            crate::types::InitOk::Initialised,
+            "Parley is initialised successfully.".into(),
         ))
     }
 }
