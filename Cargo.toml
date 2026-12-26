@@ -1,0 +1,31 @@
+[workspace]
+resolver = "3"
+members = ["crates/core"]
+
+[workspace.package]
+version = "0.1.0-alpha-1"
+authors = ["Nexment <contact@nexment.org>"]
+description = "A FOSS, local-first API client for developers."
+readme = "README.md"
+license = "Apache-2.0"
+keywords = ["api-client", "api", "http", "testing", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+repository = "https://github.com/nexmentorg/parley"
+homepage = "https://nexment.org/parley"
+documentation = "https://nexment.org/parley/docs"
+edition = "2024"
+rust-version = "1.85"
+
+[workspace.dependencies]
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
