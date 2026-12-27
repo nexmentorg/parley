@@ -1,6 +1,4 @@
 use clap::{Args, Parser, Subcommand};
-
-use crate::basic_cmd::{init_parley, inspect_url};
 mod basic_cmd;
 
 #[derive(Debug, Parser)]
@@ -55,10 +53,10 @@ async fn main() {
 
     match parley_cli.cmds {
         Commands::Init(init) => {
-            init_parley(init.name, init.force);
+            basic_cmd::init_parley(init.name, init.force);
         }
         Commands::Inspect(cmd) => {
-            inspect_url(cmd.url, cmd.params, cmd.headers).await;
+            basic_cmd::inspect_url(cmd.url, cmd.params, cmd.headers).await;
         }
     }
 }
