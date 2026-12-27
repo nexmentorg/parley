@@ -18,6 +18,7 @@ name = "parley"
 path = "./src/main.rs"
 
 [dependencies]
+parley-api-core = { path = "../core" }
 clap.workspace = true
 parley-api-core.workspace = true
 owo-colors.workspace = true
