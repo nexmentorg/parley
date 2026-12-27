@@ -850,7 +850,7 @@ dependencies = [
 
 [[package]]
 name = "parley-api-cli"
-version = "0.1.0-alpha-2"
+version = "0.1.1"
 dependencies = [
  "clap",
  "comfy-table",
@@ -862,7 +862,7 @@ dependencies = [
 
 [[package]]
 name = "parley-api-core"
-version = "0.1.0-alpha-2"
+version = "0.1.1"
 dependencies = [
  "bytes",
  "reqwest",
