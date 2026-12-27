@@ -18,7 +18,7 @@ name = "parley"
 path = "./src/main.rs"
 
 [dependencies]
-parley-api-core.workspace = true
+parley-api-core = { path = "../core", version = "0.1.0-alpha-2" }
 clap.workspace = true
 owo-colors.workspace = true
 tokio.workspace = true
