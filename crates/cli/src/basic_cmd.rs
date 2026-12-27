@@ -1,10 +1,8 @@
 use comfy_table::{Cell, Color, ContentArrangement, Table, presets::UTF8_FULL_CONDENSED};
 use owo_colors::OwoColorize;
 use parley_api_core::{
-    init::{configure_dir, init},
-    interface::{InspectRequest, InspectResponse},
-    requests::inspect::inspect,
-    types::{ParleyError, ParleySuccess},
+    init::configure_dir, init::init, interface::InspectRequest, interface::InspectResponse,
+    requests::inspect::inspect, types::ParleyError, types::ParleySuccess,
 };
 
 pub fn init_parley(name: String, force: bool) {
