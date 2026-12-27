@@ -17,11 +17,17 @@ edition = "2024"
 rust-version = "1.85"
 
 [workspace.dependencies]
- serde = { version = "1", features = ["derive"] }
- toml = "0.9"
- parley-api-core = { path = "crates/core" }
+serde = { version = "1", features = ["derive"] }
+toml = "0.9"
+parley-api-core = { path = "crates/core" }
 clap = { version = "4.6.10", features = ["derive"] }
 owo-colors ="4.4.2"
+bytes = "1.12.2"
+reqwest = { version = "0.13", features = ["json", "query"] }
+tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread"] }
+comfy-table = "8.0.0"
+serde_json = "1.0.157"
+webpki-root-certs = "1.0.12"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
