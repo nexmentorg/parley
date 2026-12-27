@@ -15,10 +15,10 @@ rust-version.workspace = true
 
 [[bin]]
 name = "parley"
-path = "./src/main.rs"
+path = "src/main.rs"
 
 [dependencies]
-parley-api-core = { path = "../core", version = "0.1.0-alpha-2" }
+parley-api-core = { version = "0.1.0-alpha-2", path = "../core" }
 clap.workspace = true
 owo-colors.workspace = true
 tokio.workspace = true
