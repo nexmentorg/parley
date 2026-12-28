@@ -1,9 +1,13 @@
+// this is a init command file the first module of this library
+// it basically create a project structure for parley client and setup dir and files
+
 use crate::{
     interface::Config,
     types::{ParleyError, ParleySuccess},
 };
 use std::fs;
 
+// this is the main public function that just create the "parley-client" folder
 pub fn init(force: bool) -> Result<ParleySuccess, ParleyError> {
     let exists: bool =
         fs::exists("parley-client").expect("Unable to perform file system operations.");
@@ -25,6 +29,7 @@ pub fn init(force: bool) -> Result<ParleySuccess, ParleyError> {
     }
 }
 
+// this is also a helper function which setup files and nested folders
 pub fn configure_dir(project_name: String) {
     let files = ["parley-client/parley.toml", "parley-client/.gitignore"];
 

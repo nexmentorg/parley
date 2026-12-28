@@ -1,3 +1,5 @@
+// this file has basic command function which are executed from main file
+
 use comfy_table::{Cell, Color, ContentArrangement, Table, presets::UTF8_FULL_CONDENSED};
 use owo_colors::OwoColorize;
 use parley_api_core::{
@@ -7,6 +9,7 @@ use parley_api_core::{
     types::{ParleyError, ParleySuccess},
 };
 
+// this is the init function which just runs the init and configure_dir fn from core library
 pub fn init_parley(name: String, force: bool) {
     match init(force) {
         Ok(ParleySuccess::InitSuccess(msg)) => println!("{}", msg.bright_green()),
@@ -16,6 +19,7 @@ pub fn init_parley(name: String, force: bool) {
     configure_dir(name);
 }
 
+// this also works almost same just it uses one show fn so you can see text cleary in style
 pub async fn inspect_url(
     url: String,
     params: Vec<(String, String)>,
@@ -34,6 +38,7 @@ pub async fn inspect_url(
     }
 }
 
+// this prints the response from inspect command
 fn show(res: InspectResponse) {
     let color = match res.status {
         200..=299 => Color::Green,
@@ -87,6 +92,8 @@ fn show(res: InspectResponse) {
     println!("{meta}\n{head}\n{body}");
 }
 
+// this just generates a comfy table Table to make things much nicer in show fn
+// cuz this is used three times in show fn for diff purpose
 fn table() -> Table {
     let mut table = Table::new();
     table

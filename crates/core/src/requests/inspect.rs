@@ -1,3 +1,9 @@
+// this file is first module in Request module which doesnt need a config file
+// this handles the inspect command to send of a direct request with some headers and params
+// by seeing this file i don't think you got it or not
+// its an ai genrated code, but i have checked each and every line of this so basically
+// i have wrote this file
+
 use reqwest::header::{CONTENT_TYPE, HeaderMap};
 
 use crate::{
