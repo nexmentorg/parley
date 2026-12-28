@@ -1,4 +1,4 @@
-# Parley
+# Parley (beta)
 
 **A FOSS, local-first API client for developers.**
 
@@ -36,7 +36,7 @@ This installs a single binary named `parley`.
 Send a one-off request:
 
 ```sh
-parley send GET localhost:3000/health
+parley inspect http://localhost:3000/health
 ```
 
 Create a project and run it:
@@ -50,7 +50,7 @@ parley run --env local
 
 | Command              | Description                                           |
 | -------------------- | ----------------------------------------------------- |
-| `parley send`        | Send a one-off request, no files needed               |
+| `parley inspect`     | Send a one-off request, no files needed               |
 | `parley run`         | Run a request, a folder of requests, or a flow        |
 | `parley init`        | Create a new Parley project                           |
 | `parley new`         | Create a new request file                             |
@@ -61,8 +61,6 @@ parley run --env local
 | `parley completions` | Generate shell completions                            |
 
 Run `parley --help` or `parley <command> --help` for details.
-
-Useful flags: `--env`, `--json`, `--junit <file>`, `--verbose`, `--fail-fast` and `--no-color`.
 
 ## Documentation
 
