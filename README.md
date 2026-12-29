@@ -28,7 +28,7 @@ cargo install parley-api-cli
 ### Using Bash (Linux/MacOS)
 
 ```sh
-curl -fsSL https://install.nexment.org/parley.sh | sh
+curl -fsSL https://install.nexment.org/parley.sh | bash
 ```
 
 Pre-built binaries are available on the [GitHub releases page](https://github.com/nexmentorg/parley/releases).
