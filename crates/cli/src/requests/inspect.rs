@@ -53,8 +53,10 @@ fn show_inspect_response(res: InspectResponse) {
         300..=399 => res.status.to_string().yellow().bold().to_string(),
         _ => res.status.to_string().red().bold().to_string(),
     };
+    println!("\n======================================================================");
     println!(
-        "\n{status}  {}  {}",
+        "\n{}\n{status} - {} - {}",
+        "METADATA".bright_magenta().bold(),
         res.version.dimmed(),
         res.final_url.underline()
     );
@@ -84,9 +86,9 @@ fn show_inspect_response(res: InspectResponse) {
         table
             .load_style(UTF8_FULL_CONDENSED)
             .set_content_arrangement(ContentArrangement::Dynamic)
-            .set_header(["Header", "Value"].map(|h| {
+            .set_header(["HEADER", "VALUE"].map(|h| {
                 Cell::new(h)
-                    .fg(Color::Magenta)
+                    .fg(Color::DarkMagenta)
                     .add_attribute(Attribute::Bold)
             }));
         for (_, name, value) in found {
@@ -133,5 +135,7 @@ fn show_inspect_response(res: InspectResponse) {
             .unwrap_or_else(|| raw.into_owned())
     };
 
-    println!("\n{}\n{text}", "Body".magenta().bold());
+    println!("\n{}\n{text}\n", "BODY".bright_magenta().bold());
+
+    println!("======================================================================\n");
 }

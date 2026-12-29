@@ -28,14 +28,14 @@ pub fn create_parent_folder(force: bool) -> Result<ParleySuccess, ParleyError> {
         fs::create_dir("parley-client")
             .map_err(|_e| ParleyError::FileIo("Unable to create 'parley-client' folder".into()))?;
         Ok(ParleySuccess::InitSuccess(
-            "Removed previous 'parley client'.\n'parley-client' folder created successfully."
+            "SUCCESS: removed previous 'parley client'.\nSUCCESS: 'parley-client' folder created successfully."
                 .into(),
         ))
     } else {
         fs::create_dir("parley-client")
             .map_err(|_e| ParleyError::FileIo("Unable to create 'parley-client' folder.".into()))?;
         Ok(ParleySuccess::InitSuccess(
-            "'parley-client' folder created successfully.".into(),
+            "SUCCESS: 'parley-client' folder created successfully.".into(),
         ))
     }
 }
@@ -82,7 +82,7 @@ pub fn configure_dir(project_name: String) -> Result<ParleySuccess, ParleyError>
 
     fs::write(
         "parley-client/.parley/env.toml",
-        "# this file will be committed to git to please dont't keep any secrets here",
+        "# this file will be committed to git to please don't keep any secrets here",
     )
     .map_err(|_e| {
         ParleyError::FileIo("Unable to write '.parley-client/.parley/env.toml' file.".into())
@@ -110,6 +110,6 @@ pub fn configure_dir(project_name: String) -> Result<ParleySuccess, ParleyError>
     })?;
 
     Ok(ParleySuccess::InitSuccess(
-        "directories and files configured successfully.".into(),
+        "SUCCESS: directories and files configured successfully.".into(),
     ))
 }
