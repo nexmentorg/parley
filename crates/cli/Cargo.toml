@@ -24,6 +24,7 @@ owo-colors.workspace = true
 tokio.workspace = true
 comfy-table.workspace = true
 serde_json.workspace = true
+markup_fmt.workspace = true
 
 [lints]
 workspace = true
