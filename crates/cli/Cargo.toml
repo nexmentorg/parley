@@ -1,6 +1,6 @@
 [package]
 name = "parley-api-cli"
-version = "0.1.1"
+version = "0.1.2"
 authors.workspace = true
 description.workspace = true
 readme.workspace = true
@@ -18,7 +18,7 @@ name = "parley"
 path = "src/main.rs"
 
 [dependencies]
-parley-api-core = { version = "0.1.1", path = "../core" }
+parley-api-core = { version = "0.1.2", path = "../core" }
 clap.workspace = true
 owo-colors.workspace = true
 tokio.workspace = true
