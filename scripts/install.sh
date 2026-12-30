@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Parley CLI installer for macOS and Linux (works with bash and zsh)
+# Parley CLI installer for macOS, Linux and Windows bash (works with bash and zsh)
 
 VERSION="0.1.2"
 
@@ -14,6 +14,8 @@ main() {
   INSTALL_DIR="${HOME}/.local/bin"
   TMP=""
   JOB=""
+  EXT="tar.xz"
+  WIN=0
 
   setup_style
   trap cleanup EXIT
@@ -23,7 +25,7 @@ main() {
   check_tools
   detect_target
 
-  ARCHIVE="${APP}-${TARGET}.tar.xz"
+  ARCHIVE="${APP}-${TARGET}.${EXT}"
   TMP=$(mktemp -d "${TMPDIR:-/tmp}/parley.XXXXXX") || die "Could not create a temp folder."
 
   step "Platform" "$PLATFORM"
@@ -36,6 +38,7 @@ main() {
   spin "Extracting package" extract
   spin "Checking the binary" check_binary
   spin "Installing to ~/.local/bin" place
+  if [ "$WIN" = 1 ]; then rm -f "$INSTALL_DIR/$BIN.old" 2>/dev/null; fi
   finish
 }
 
@@ -92,6 +95,11 @@ check_tools() {
   elif command -v wget >/dev/null 2>&1; then DL="wget"
   else die "Please install curl or wget first."
   fi
+  case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*)
+      command -v unzip >/dev/null 2>&1 || die "Please install unzip, or use the PowerShell installer."
+      return 0 ;;
+  esac
   command -v tar >/dev/null 2>&1 || die "Please install tar first."
   if [ "$(uname -s)" = "Linux" ]; then
     command -v xz >/dev/null 2>&1 || die "Please install xz (xz-utils) first."
@@ -124,11 +132,24 @@ detect_target() {
       TARGET="${arch}-unknown-linux-${libc}"
       PLATFORM="Linux ($arch, $libc)"
       ;;
-    *) die "Unsupported system: $os. Windows users, see GitHub releases." ;;
+    MINGW*|MSYS*|CYGWIN*)
+      # An emulated shell on ARM64 reports x86_64, so ask Windows too
+      case "$os ${PROCESSOR_ARCHITECTURE:-} ${PROCESSOR_ARCHITEW6432:-}" in *ARM64*) arch="aarch64" ;; esac
+      TARGET="${arch}-pc-windows-msvc"
+      PLATFORM="Windows ($arch, bash)"
+      EXT="zip"
+      BIN="parley.exe"
+      WIN=1
+      # Same folder as the PowerShell installer
+      if [ -n "${USERPROFILE:-}" ] && command -v cygpath >/dev/null 2>&1; then
+        INSTALL_DIR="$(cygpath -u "$USERPROFILE")/.local/bin"
+      fi
+      ;;
+    *) die "No prebuilt binary for $os. Try: cargo install $APP" ;;
   esac
 }
 
-fetch() { 
+fetch() { # url, output file
   if [ "$DL" = "curl" ]; then
     curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --connect-timeout 15 --speed-limit 1024 --speed-time 30 -o "$2" "$1"
   else
@@ -144,7 +165,7 @@ remote_size() {
   fi | tr -d '\r' | awk 'tolower($1)=="content-length:" {n=$2} END {print n+0}'
 }
 
-draw_bar() { 
+draw_bar() { # percent
   [ "$FANCY" = 1 ] || return 0
   width=30
   filled=$(( $1 * width / 100 ))
@@ -203,7 +224,12 @@ verify() {
 }
 
 extract() {
-  mkdir -p "$TMP/out" && tar -xf "$TMP/$ARCHIVE" -C "$TMP/out"
+  mkdir -p "$TMP/out" || return 1
+  if [ "$EXT" = "zip" ]; then
+    unzip -q "$TMP/$ARCHIVE" -d "$TMP/out"
+  else
+    tar -xf "$TMP/$ARCHIVE" -C "$TMP/out"
+  fi
 }
 
 show_current() {
@@ -226,6 +252,10 @@ check_binary() {
 
 place() {
   found=$(find "$TMP/out" -type f -name "$BIN" | head -n 1)
+  # Windows cannot overwrite a running program, but it can rename it
+  if [ "$WIN" = 1 ] && [ -f "$INSTALL_DIR/$BIN" ]; then
+    mv -f "$INSTALL_DIR/$BIN" "$INSTALL_DIR/$BIN.old" || return 1
+  fi
   mkdir -p "$INSTALL_DIR" &&
     cp "$found" "$INSTALL_DIR/.$BIN.new.$$" &&
     chmod 755 "$INSTALL_DIR/.$BIN.new.$$" &&
@@ -272,7 +302,7 @@ setup_path() {
   if [ -z "${PARLEY_NO_MODIFY_PATH:-}" ]; then
     if grep -qsxF "$line" "$rc" ||
       { mkdir -p "${rc%/*}" && printf '\n%s\n' "$line" >>"$rc"; } 2>/dev/null; then
-      printf '  %sPATH is set in %s. Open a new terminal to use %s.%s\n\n' "$YLW" "$rc" "$BIN" "$R"
+      printf '  %sPATH is set in %s. Open a new terminal to use parley.%s\n\n' "$YLW" "$rc" "$R"
       return 0
     fi
   fi
@@ -289,7 +319,7 @@ finish() {
     printf '  %sAnother %s at %s may run instead of this one.%s\n\n' "$YLW" "$BIN" "$other" "$R"
   fi
 
-  printf '  Run %s%s%s --help%s for help\n\n' "$B" "$CYN" "$BIN" "$R"
+  printf '  Run %sparley --help%s for help\n\n' "$B$CYN" "$R"
 }
 
 main "$@"

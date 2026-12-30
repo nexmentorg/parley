@@ -25,10 +25,14 @@ Parley lets you describe API requests as plain text files, run them from your te
 cargo install parley-api-cli
 ```
 
-### Using Bash (Linux/MacOS)
+### Using Scripts
 
 ```sh
 curl -fsSL https://install.nexment.org/parley.sh | bash
+```
+
+```sh
+irm https://install.nexment.org/parley.ps1 | iex
 ```
 
 Pre-built binaries are available on the [GitHub releases page](https://github.com/nexmentorg/parley/releases).
